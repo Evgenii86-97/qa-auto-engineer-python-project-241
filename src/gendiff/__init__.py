@@ -1,8 +1,10 @@
 import json
 
+
 def read_file(filepath):
     with open(filepath, encoding="utf-8") as file:
         return json.load(file)
+
 
 def format_value(value):
     if isinstance(value, bool):
@@ -12,6 +14,7 @@ def format_value(value):
         return "null"
 
     return str(value)
+
 
 def generate_diff(first_file, second_file):
     data1 = read_file(first_file)

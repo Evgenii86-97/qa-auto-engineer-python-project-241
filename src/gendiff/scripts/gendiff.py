@@ -2,6 +2,7 @@ import argparse
 
 from gendiff import generate_diff
 
+
 def main():
     parser = argparse.ArgumentParser(
         description="Compares two configuration files and shows a difference."
@@ -18,6 +19,7 @@ def main():
     args = parser.parse_args()
 
     print(generate_diff(args.first_file, args.second_file))
+
 
 if __name__ == "__main__":
     main()
