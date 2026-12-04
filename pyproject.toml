@@ -7,7 +7,9 @@ authors = [
     { name = "Evgenii86-97", email = "aea1997@mail.ru" }
 ]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "pyyaml>=6.0.4",
+]
 
 [project.scripts]
 gendiff = "gendiff.scripts.gendiff:main"
