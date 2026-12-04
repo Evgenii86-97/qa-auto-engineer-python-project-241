@@ -89,3 +89,6 @@ https://asciinema.org/a/EjCnp1WllAabj1X2
 
 gendiff поддерживает YAML-файлы наравне с JSON. Реализован форматер stylish по умолчанию.
 https://asciinema.org/a/5MFjL7aT3g45FDtZ
+
+gendiff --format plain выводит разницу в текстовом формате.
+https://asciinema.org/a/JvOZGgvq1k3jsen2

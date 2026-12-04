@@ -1,7 +1,8 @@
 from pathlib import Path
 
 from gendiff.differ import build_diff
-from gendiff.formatters.stylish import format_diff
+from gendiff.formatters.plain import format_diff as format_plain
+from gendiff.formatters.stylish import format_diff as format_stylish
 from gendiff.parser import parse
 
 
@@ -20,7 +21,12 @@ def generate_diff(first_file, second_file, format_name="stylish"):
 
     diff = build_diff(data1, data2)
 
-    if format_name == "stylish":
-        return format_diff(diff)
+    formatters = {
+        "stylish": format_stylish,
+        "plain": format_plain,
+    }
 
-    raise ValueError(f"Unsupported format: {format_name}")
+    if format_name not in formatters:
+        raise ValueError(f"Unsupported format: {format_name}")
+
+    return formatters[format_name](diff)

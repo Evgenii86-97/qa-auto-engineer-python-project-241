@@ -41,3 +41,55 @@ def test_generate_diff_yaml_extension():
     result = generate_diff(file1, file2)
 
     assert result == expected
+
+def test_generate_diff_plain_json():
+    test_data = Path(__file__).parent / "test_data"
+
+    file1 = test_data / "file1.json"
+    file2 = test_data / "file2.json"
+
+    expected = """Property 'follow' was removed
+Property 'proxy' was removed
+Property 'timeout' was updated. From 50 to 20
+Property 'verbose' was added with value: true"""
+
+    result = generate_diff(file1, file2, "plain")
+
+    assert result == expected
+
+def test_generate_diff_plain_yaml():
+    test_data = Path(__file__).parent / "test_data"
+
+    file1 = test_data / "file1.yml"
+    file2 = test_data / "file2.yml"
+
+    expected = """Property 'follow' was removed
+Property 'proxy' was removed
+Property 'timeout' was updated. From 50 to 20
+Property 'verbose' was added with value: true"""
+
+    result = generate_diff(file1, file2, "plain")
+
+    assert result == expected
+
+def test_generate_diff_plain_value_formats(tmp_path):
+    file1 = tmp_path / "before.json"
+    file2 = tmp_path / "after.json"
+
+    file1.write_text(
+        '{"name": "old", "active": false}',
+        encoding="utf-8",
+    )
+    file2.write_text(
+        '{"name": "new", "enabled": true, "empty": null}',
+        encoding="utf-8",
+    )
+
+    expected = """Property 'active' was removed
+Property 'empty' was added with value: null
+Property 'enabled' was added with value: true
+Property 'name' was updated. From 'old' to 'new'"""
+
+    result = generate_diff(file1, file2, "plain")
+
+    assert result == expected

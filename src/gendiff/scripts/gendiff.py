@@ -14,7 +14,7 @@ def main():
         "-f",
         "--format",
         default="stylish",
-        choices=["stylish"],
+        choices=["stylish", "plain"],
         help="set format of output",
     )
 
