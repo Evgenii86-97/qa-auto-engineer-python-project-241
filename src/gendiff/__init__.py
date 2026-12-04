@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from gendiff.differ import build_diff
+from gendiff.formatters.json import format_diff as format_json
 from gendiff.formatters.plain import format_diff as format_plain
 from gendiff.formatters.stylish import format_diff as format_stylish
 from gendiff.parser import parse
@@ -24,6 +25,7 @@ def generate_diff(first_file, second_file, format_name="stylish"):
     formatters = {
         "stylish": format_stylish,
         "plain": format_plain,
+	"json": format_json,
     }
 
     if format_name not in formatters:

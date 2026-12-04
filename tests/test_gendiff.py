@@ -93,3 +93,86 @@ Property 'name' was updated. From 'old' to 'new'"""
     result = generate_diff(file1, file2, "plain")
 
     assert result == expected
+
+def test_generate_diff_json_json():
+    test_data = Path(__file__).parent / "test_data"
+
+    file1 = test_data / "file1.json"
+    file2 = test_data / "file2.json"
+
+    expected = """[
+    {
+        "key": "description",
+        "status": "unchanged",
+        "value": null
+    },
+    {
+        "key": "follow",
+        "status": "removed",
+        "value": false
+    },
+    {
+        "key": "host",
+        "status": "unchanged",
+        "value": "hexlet.io"
+    },
+    {
+        "key": "proxy",
+        "status": "removed",
+        "value": "123.234.53.22"
+    },
+    {
+        "key": "timeout",
+        "status": "changed",
+        "old_value": 50,
+        "new_value": 20
+    },
+    {
+        "key": "verbose",
+        "status": "added",
+        "value": true
+    }
+]"""
+
+    result = generate_diff(file1, file2, "json")
+
+    assert result == expected
+
+def test_generate_diff_json_yaml():
+    test_data = Path(__file__).parent / "test_data"
+
+    file1 = test_data / "file1.yml"
+    file2 = test_data / "file2.yml"
+
+    expected = """[
+    {
+        "key": "follow",
+        "status": "removed",
+        "value": false
+    },
+    {
+        "key": "host",
+        "status": "unchanged",
+        "value": "hexlet.io"
+    },
+    {
+        "key": "proxy",
+        "status": "removed",
+        "value": "123.234.53.22"
+    },
+    {
+        "key": "timeout",
+        "status": "changed",
+        "old_value": 50,
+        "new_value": 20
+    },
+    {
+        "key": "verbose",
+        "status": "added",
+        "value": true
+    }
+]"""
+
+    result = generate_diff(file1, file2, "json")
+
+    assert result == expected

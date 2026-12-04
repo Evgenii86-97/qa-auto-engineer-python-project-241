@@ -92,3 +92,6 @@ https://asciinema.org/a/5MFjL7aT3g45FDtZ
 
 gendiff --format plain выводит разницу в текстовом формате.
 https://asciinema.org/a/JvOZGgvq1k3jsen2
+
+Все три формата работают: stylish (по умолчанию), plain, json.
+https://asciinema.org/a/dC7QDCPJqVw3oEwh
