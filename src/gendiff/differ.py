@@ -16,7 +16,10 @@ def build_diff(data1, data2):
                 "status": "added",
                 "value": data2[key],
             })
-        elif data1[key] == data2[key]:
+        elif (
+            isinstance(data1[key], bool) == isinstance(data2[key], bool)
+            and data1[key] == data2[key]
+        ):
             diff.append({
                 "key": key,
                 "status": "unchanged",

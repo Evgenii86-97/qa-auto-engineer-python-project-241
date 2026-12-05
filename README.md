@@ -1,5 +1,7 @@
 # Вычислитель отличий (QA Python)
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Evgenii86-97_qa-auto-engineer-python-project-241&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Evgenii86-97_qa-auto-engineer-python-project-241)
+[![Test Coverage](https://sonarcloud.io/api/project_badges/measure?project=Evgenii86-97_qa-auto-engineer-python-project-241&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Evgenii86-97_qa-auto-engineer-python-project-241)
 [![hexlet-check](https://github.com/Evgenii86-97/qa-auto-engineer-python-project-241/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Evgenii86-97/qa-auto-engineer-python-project-241/actions)
 [![CI](https://github.com/Evgenii86-97/qa-auto-engineer-python-project-241/actions/workflows/ci.yml/badge.svg)](https://github.com/Evgenii86-97/qa-auto-engineer-python-project-241/actions/workflows/ci.yml)
 
